@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { landingVideo } from '../config/landing';
 
-type MediaState = 'video' | 'poster' | 'placeholder';
+type MediaState = 'video' | 'placeholder';
 
 type Props = {
   onComplete: () => void;
@@ -15,8 +15,10 @@ const EXIT_EASE = [0.76, 0, 0.24, 1] as const;
 
 export default function LandingCover({ onComplete }: Props) {
   const [mediaState, setMediaState] = useState<MediaState>('video');
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isHolding, setIsHolding] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const isExitingRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
@@ -63,6 +65,26 @@ export default function LandingCover({ onComplete }: Props) {
     }, EXIT_DURATION_MS);
   };
 
+  const attemptVideoPlayback = useCallback(() => {
+    const video = videoRef.current;
+    if (!video || mediaState !== 'video') return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Mobile browsers may still block autoplay; keep the video area blank until playback starts.
+      });
+    }
+  }, [mediaState]);
+
+  useEffect(() => {
+    attemptVideoPlayback();
+  }, [attemptVideoPlayback]);
+
   const handleVideoEnded = () => {
     if (isExitingRef.current || isHolding) return;
     setIsHolding(true);
@@ -73,6 +95,7 @@ export default function LandingCover({ onComplete }: Props) {
     <motion.section
       animate={{ opacity: isExiting ? 0.98 : 1, y: isExiting ? '-100%' : 0 }}
       className="fixed inset-0 z-[100] h-[100dvh] overflow-hidden bg-ink px-4 py-4 text-paper md:px-6 md:py-6"
+      onPointerDown={attemptVideoPlayback}
       transition={{ duration: EXIT_DURATION_SECONDS, ease: EXIT_EASE }}
     >
       <motion.div
@@ -163,6 +186,7 @@ export default function LandingCover({ onComplete }: Props) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             className="landing-video-card relative z-10 mx-auto flex min-h-0 w-full max-w-[300px] justify-center sm:max-w-[340px] md:max-w-none"
             initial={{ opacity: 0, scale: 0.98, y: 18 }}
+            onClick={attemptVideoPlayback}
             transition={{ delay: 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="image-frame rotate-[0.6deg] bg-white p-3 shadow-[10px_10px_0_#111]">
@@ -173,23 +197,20 @@ export default function LandingCover({ onComplete }: Props) {
                 {mediaState === 'video' && (
                   <video
                     autoPlay
-                    className="h-full w-full object-contain"
+                    className={`h-full w-full object-contain transition-opacity duration-200 ${
+                      isVideoPlaying ? 'opacity-100' : 'opacity-0'
+                    }`}
                     muted
+                    onCanPlay={attemptVideoPlayback}
                     onEnded={handleVideoEnded}
-                    onError={() => setMediaState('poster')}
-                    playsInline
-                    poster={landingVideo.poster}
-                    preload="auto"
-                    src={landingVideo.video}
-                  />
-                )}
-                {mediaState === 'poster' && (
-                  <img
-                    alt="Landing cover poster"
-                    className="h-full w-full object-contain"
                     onError={() => setMediaState('placeholder')}
-                    src={landingVideo.poster}
-                  />
+                    onPlaying={() => setIsVideoPlaying(true)}
+                    playsInline
+                    preload="auto"
+                    ref={videoRef}
+                  >
+                    <source src={landingVideo.video} type="video/mp4" />
+                  </video>
                 )}
                 {mediaState === 'placeholder' && <LandingVideoPlaceholder />}
               </div>
