@@ -17,5 +17,4 @@ export const landingCovers = {
 
 export const landingVideo = {
   video: '/assets/landing/landing-cover.mp4',
-  poster: '/assets/landing/landing-cover-poster.jpg',
 } as const;

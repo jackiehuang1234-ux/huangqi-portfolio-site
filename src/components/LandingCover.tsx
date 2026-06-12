@@ -85,6 +85,14 @@ export default function LandingCover({ onComplete }: Props) {
     attemptVideoPlayback();
   }, [attemptVideoPlayback]);
 
+  const revealVideoAfterMotionStarts = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused && video.currentTime > 0.08) {
+      setIsVideoPlaying(true);
+    }
+  };
+
   const handleVideoEnded = () => {
     if (isExitingRef.current || isHolding) return;
     setIsHolding(true);
@@ -204,7 +212,8 @@ export default function LandingCover({ onComplete }: Props) {
                     onCanPlay={attemptVideoPlayback}
                     onEnded={handleVideoEnded}
                     onError={() => setMediaState('placeholder')}
-                    onPlaying={() => setIsVideoPlaying(true)}
+                    onPlaying={revealVideoAfterMotionStarts}
+                    onTimeUpdate={revealVideoAfterMotionStarts}
                     playsInline
                     preload="auto"
                     ref={videoRef}
