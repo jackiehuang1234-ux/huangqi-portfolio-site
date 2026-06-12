@@ -1,0 +1,91 @@
+{
+  "name": "huangqi-portfolio-assets",
+  "description": "黄琦 / 77 个人网站素材整理包：PDF 页面渲染、案例封面、案例详情图、Codex 数据文件。",
+  "source_pdf": "public/assets/pdf/huangqi-portfolio-2025.pdf",
+  "profile_assets": {
+    "heroDoodle": "public/assets/profile/hero-doodle.jpg",
+    "contactDoodle": "public/assets/profile/contact-doodle.jpg",
+    "aboutReference": "public/assets/profile/about-style-reference.jpg",
+    "capabilitiesOverview": "public/assets/profile/capabilities-overview.jpg"
+  },
+  "cases": [
+    {
+      "slug": "anker-anxincharge",
+      "title": "Anker 安心充",
+      "folder": "public/assets/cases/anker-anxincharge",
+      "cover": "public/assets/cases/anker-anxincharge/cover.jpg",
+      "images": [
+        "public/assets/cases/anker-anxincharge/image-01.jpg"
+      ],
+      "source_pages": [
+        6
+      ]
+    },
+    {
+      "slug": "soundcore-feiyue",
+      "title": "soundcore 飞跃",
+      "folder": "public/assets/cases/soundcore-feiyue",
+      "cover": "public/assets/cases/soundcore-feiyue/cover.jpg",
+      "images": [
+        "public/assets/cases/soundcore-feiyue/image-01.jpg"
+      ],
+      "source_pages": [
+        7
+      ]
+    },
+    {
+      "slug": "soundcore-liangbo",
+      "title": "soundcore × 梁博",
+      "folder": "public/assets/cases/soundcore-liangbo",
+      "cover": "public/assets/cases/soundcore-liangbo/cover.jpg",
+      "images": [
+        "public/assets/cases/soundcore-liangbo/image-01.jpg",
+        "public/assets/cases/soundcore-liangbo/image-02.jpg",
+        "public/assets/cases/soundcore-liangbo/image-03.jpg"
+      ],
+      "source_pages": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "slug": "anker-new-year-film",
+      "title": "Anker 2021 新年片",
+      "folder": "public/assets/cases/anker-new-year-film",
+      "cover": "public/assets/cases/anker-new-year-film/cover.jpg",
+      "images": [
+        "public/assets/cases/anker-new-year-film/image-01.jpg"
+      ],
+      "source_pages": [
+        12
+      ]
+    },
+    {
+      "slug": "anker-wanghedi",
+      "title": "Anker × 王鹤棣",
+      "folder": "public/assets/cases/anker-wanghedi",
+      "cover": "public/assets/cases/anker-wanghedi/cover.jpg",
+      "images": [
+        "public/assets/cases/anker-wanghedi/image-01.jpg"
+      ],
+      "source_pages": [
+        14
+      ]
+    },
+    {
+      "slug": "anker-detail-optimization",
+      "title": "Anker 详情页转化率提升",
+      "folder": "public/assets/cases/anker-detail-optimization",
+      "cover": "public/assets/cases/anker-detail-optimization/cover.jpg",
+      "images": [
+        "public/assets/cases/anker-detail-optimization/image-01.jpg",
+        "public/assets/cases/anker-detail-optimization/image-02.jpg"
+      ],
+      "source_pages": [
+        16,
+        17
+      ]
+    }
+  ]
+}

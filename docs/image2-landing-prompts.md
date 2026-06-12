@@ -1,0 +1,9 @@
+# Landing Cover image2 Prompts
+
+## 方案 A：概念化静物封面
+
+Editorial still life cover for a creative strategist and product marketing portfolio, like the cover of a refined creative annual. A clean arrangement of white paper, grid paper, black signature pen, yellow sticky notes, partial project cards, fragments of a process flow, subtle handwritten words "idea", "story", "system", a few hand-drawn arrows, circles, and yellow highlight marks. Strong editorial composition, tactile paper shadows, soft natural light, premium magazine cover feeling, large negative space reserved for website text overlay. Mostly black, white, and gray, with only small yellow accents. Minimal, restrained, sophisticated, not a normal office desk photo, not messy moodboard, not childish scrapbook, not colorful stationery flat lay. High-end editorial still life, crisp details, calm creative working traces, suitable for a personal brand landing page.
+
+## 方案 B：概念化人像封面
+
+Editorial portrait cover for an East Asian female creative strategist and product marketing professional, conceptual magazine-cover style, not a business headshot and not influencer photography. The subject has a calm, thoughtful, confident expression, relaxed but intentional posture, half-body or three-quarter composition, clean minimal background, strong composition, black-and-white or low-saturation treatment. Add very subtle creative-work cues such as a small yellow sticky note, light hand-drawn arrow or circle, understated editorial annotation, and a few paper or card props. Mostly black, white, and gray, with only small yellow accents. Sophisticated, restrained, high-impact, intelligent, creative professional energy. Leave a clean negative-space area for website text overlay. Not corporate ID photo, not commercial beauty portrait, not flashy fashion shoot, not childish illustration.
