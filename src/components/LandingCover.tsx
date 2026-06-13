@@ -102,139 +102,53 @@ export default function LandingCover({ onComplete }: Props) {
   return (
     <motion.section
       animate={{ opacity: isExiting ? 0.98 : 1, y: isExiting ? '-100%' : 0 }}
-      className="fixed inset-0 z-[100] h-[100dvh] overflow-hidden bg-ink px-4 py-4 text-paper md:px-6 md:py-6"
+      className="fixed inset-0 z-[100] grid h-[100dvh] place-items-center overflow-hidden bg-[#faf9f4] px-5 py-6 text-ink"
       onPointerDown={attemptVideoPlayback}
       transition={{ duration: EXIT_DURATION_SECONDS, ease: EXIT_EASE }}
     >
       <motion.div
         animate={{ opacity: 1, y: 0 }}
-        className="window-frame mx-auto flex h-[calc(100dvh-32px)] max-w-7xl flex-col bg-white text-ink md:h-[calc(100dvh-48px)]"
+        className="landing-intro-stage relative grid h-full w-full place-items-center overflow-hidden"
         initial={{ opacity: 0, y: 16 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="window-bar px-4 md:px-6">
-          <div className="flex items-center gap-3">
-            <span className="h-3 w-3 rounded-full border-2 border-ink bg-[var(--accent-pink)]" />
-            <span className="h-3 w-3 rounded-full border-2 border-ink bg-[var(--accent-yellow)]" />
-            <span className="h-3 w-3 rounded-full border-2 border-ink bg-[var(--accent-green)]" />
-            <span className="ml-2 rounded-full border-2 border-ink px-4 py-1 text-sm font-black">
-              PERSONAL ARCHIVE
-            </span>
+        <motion.div
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          className="landing-video-card relative z-10 mx-auto grid place-items-center"
+          initial={{ opacity: 0, scale: 0.985, y: 14 }}
+          onClick={attemptVideoPlayback}
+          transition={{ delay: 0.16, duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="landing-intro-video-frame relative aspect-[9/16] w-[min(68vw,330px)] overflow-hidden bg-[#faf9f4] sm:w-[min(58vw,370px)] md:w-[clamp(360px,28vw,430px)]">
+            {mediaState === 'video' && (
+              <video
+                autoPlay
+                className={`h-full w-full object-contain transition-opacity duration-200 ${
+                  isVideoPlaying ? 'opacity-100' : 'opacity-0'
+                }`}
+                muted
+                onCanPlay={attemptVideoPlayback}
+                onEnded={handleVideoEnded}
+                onError={() => setMediaState('placeholder')}
+                onPlaying={revealVideoAfterMotionStarts}
+                onTimeUpdate={revealVideoAfterMotionStarts}
+                playsInline
+                preload="auto"
+                ref={videoRef}
+              >
+                <source src={landingVideo.video} type="video/mp4" />
+              </video>
+            )}
+            {mediaState === 'placeholder' && <LandingVideoPlaceholder />}
           </div>
-        </div>
-
-        <div className="landing-cover-body dot-board relative grid min-h-0 flex-1 items-center gap-4 overflow-hidden px-5 py-4 md:grid-cols-[0.9fr_1.1fr] md:gap-8 md:px-12 md:py-8 lg:px-16">
-          <span className="accent-tile left-[44%] top-[16%] hidden h-8 w-24 bg-[var(--accent-cyan)] md:block" />
-          <span className="accent-tile bottom-[14%] left-8 h-8 w-24 bg-[var(--accent-pink)]" />
-
-          <div className="relative z-20 max-w-xl">
-            <motion.div
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-4 flex items-center gap-3 md:mb-5"
-              initial={{ opacity: 0, y: 10 }}
-              transition={{ delay: 0.08, duration: 0.5 }}
-            >
-              <span className="h-1.5 w-10 rounded-full bg-[var(--accent-yellow)]" />
-              <span className="text-[10px] font-black uppercase tracking-[0.16em] text-graphite md:text-xs">
-                Personal File
-              </span>
-            </motion.div>
-            <motion.h1
-              animate={{ opacity: 1, y: 0 }}
-              className="whitespace-nowrap text-[clamp(1.75rem,4vw,3.625rem)] font-extrabold leading-none tracking-[-0.03em]"
-              initial={{ opacity: 0, y: 12 }}
-              transition={{ delay: 0.12, duration: 0.55 }}
-            >
-              HUANG QI / 77
-            </motion.h1>
-            <motion.p
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-4 max-w-lg text-[clamp(1rem,1.8vw,1.625rem)] font-bold leading-tight text-ink md:mt-5"
-              initial={{ opacity: 0, y: 16 }}
-              transition={{ delay: 0.2, duration: 0.62 }}
-            >
-              Personal Portfolio / 简历作品集
-            </motion.p>
-            <motion.div
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-4 flex max-w-lg flex-wrap gap-2 md:gap-2.5"
-              initial={{ opacity: 0, y: 12 }}
-              transition={{ delay: 0.3, duration: 0.58 }}
-            >
-              {['Creative Strategy', 'Product Marketing', 'Content System'].map((label) => (
-                <span
-                  className="rounded-full border border-ink bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-graphite md:text-[13px]"
-                  key={label}
-                >
-                  {label}
-                </span>
-              ))}
-            </motion.div>
-            <motion.p
-              animate={{ opacity: 1, y: 0 }}
-              className="landing-description mt-5 max-w-[420px] text-xs font-semibold leading-6 text-graphite md:text-sm md:leading-6"
-              initial={{ opacity: 0, y: 12 }}
-              transition={{ delay: 0.34, duration: 0.55 }}
-            >
-              A portfolio of ideas, stories and systems.
-            </motion.p>
-            <motion.button
-              animate={{ opacity: 1, y: 0 }}
-              className="landing-enter-button mt-7 rounded-full border-2 border-ink bg-[var(--accent-yellow)] px-6 py-2.5 text-sm font-black text-ink shadow-[4px_4px_0_#111] transition-transform hover:-translate-y-1 md:mt-8 md:px-7 md:text-[15px]"
-              initial={{ opacity: 0, y: 12 }}
-              onClick={exitLanding}
-              transition={{ delay: 0.38, duration: 0.55 }}
-              type="button"
-            >
-              Enter Portfolio →
-            </motion.button>
-          </div>
-
-          <motion.div
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="landing-video-card relative z-10 mx-auto flex min-h-0 w-full max-w-[300px] justify-center sm:max-w-[340px] md:max-w-none"
-            initial={{ opacity: 0, scale: 0.98, y: 18 }}
-            onClick={attemptVideoPlayback}
-            transition={{ delay: 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="image-frame rotate-[0.6deg] bg-white p-3 shadow-[10px_10px_0_#111]">
-              <div className="absolute right-5 top-5 z-20 rotate-3 rounded-[6px] border-2 border-ink bg-[var(--accent-yellow)] px-3 py-1 text-xs font-black shadow-[2px_2px_0_#111]">
-                !dea reel
-              </div>
-              <div className="relative aspect-[9/16] h-[min(42dvh,360px)] overflow-hidden rounded-[16px] border-2 border-ink bg-white sm:h-[min(56dvh,520px)] md:h-[min(76dvh,760px)]">
-                {mediaState === 'video' && (
-                  <video
-                    autoPlay
-                    className={`h-full w-full object-contain transition-opacity duration-200 ${
-                      isVideoPlaying ? 'opacity-100' : 'opacity-0'
-                    }`}
-                    muted
-                    onCanPlay={attemptVideoPlayback}
-                    onEnded={handleVideoEnded}
-                    onError={() => setMediaState('placeholder')}
-                    onPlaying={revealVideoAfterMotionStarts}
-                    onTimeUpdate={revealVideoAfterMotionStarts}
-                    playsInline
-                    preload="auto"
-                    ref={videoRef}
-                  >
-                    <source src={landingVideo.video} type="video/mp4" />
-                  </video>
-                )}
-                {mediaState === 'placeholder' && <LandingVideoPlaceholder />}
-              </div>
-              <div className="mt-4 flex items-center justify-between gap-4">
-                <button
-                  className="ml-auto rounded-full border-2 border-ink bg-white px-4 py-2 text-xs font-black transition-colors hover:bg-[var(--accent-yellow)]"
-                  onClick={exitLanding}
-                  type="button"
-                >
-                  Skip Intro
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+        </motion.div>
+        <button
+          className="absolute bottom-5 right-5 z-20 border-b border-ink/10 bg-transparent px-0 py-0.5 text-[10px] font-medium lowercase tracking-[0.08em] text-ink/40 transition-colors hover:border-ink/30 hover:text-ink/65 md:bottom-8 md:right-9"
+          onClick={exitLanding}
+          type="button"
+        >
+          skip
+        </button>
       </motion.div>
     </motion.section>
   );
@@ -242,19 +156,6 @@ export default function LandingCover({ onComplete }: Props) {
 
 function LandingVideoPlaceholder() {
   return (
-    <div className="dot-board relative h-full w-full overflow-hidden">
-      <span className="accent-tile left-[18%] top-[16%] h-14 w-14 rotate-3 bg-[var(--accent-lavender)]">
-        <span className="grid h-full place-items-center text-3xl font-black">*</span>
-      </span>
-      <span className="accent-tile right-[16%] top-[34%] h-8 w-24 bg-[var(--accent-cyan)]" />
-      <span className="accent-tile bottom-[20%] left-[18%] h-28 w-24 bg-[var(--accent-pink)]" />
-      <span className="accent-tile bottom-[18%] right-[18%] h-24 w-28 bg-[var(--accent-yellow)]" />
-      <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 rounded-[22px] border-[3px] border-ink bg-white px-6 py-7 text-center shadow-[8px_8px_0_#111]">
-        <p className="text-4xl font-black">MP4</p>
-        <p className="mt-3 text-sm font-bold leading-6 text-graphite">
-          Drop landing-cover.mp4 into public/assets/landing
-        </p>
-      </div>
-    </div>
+    <div className="h-full w-full bg-[#faf9f4]" />
   );
 }

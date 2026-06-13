@@ -172,6 +172,19 @@ li {
   min-height: 54px;
 }
 
+.landing-intro-stage {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.018) 0.8px, transparent 0),
+    #faf9f4;
+  background-size: 28px 28px;
+}
+
+.landing-intro-video-frame {
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 14px 38px rgba(17, 17, 17, 0.045);
+}
+
 .dot-board {
   background:
     radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.14) 1.4px, transparent 0),
@@ -569,9 +582,9 @@ li {
   }
 
   .landing-cover-body {
-    align-content: start;
-    gap: 18px;
-    overflow-y: auto;
+    align-content: center;
+    gap: 0;
+    overflow: hidden;
   }
 
   .landing-enter-button {
@@ -585,7 +598,7 @@ li {
   }
 
   .landing-video-card {
-    margin-top: 10px;
+    margin-top: 0;
   }
 
   .case-showcase-modal .case-showcase-strip > button:not(.long-page-card) {
