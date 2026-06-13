@@ -9,6 +9,7 @@ type Props = {
 };
 
 const HOLD_DURATION_MS = 2500;
+const FALLBACK_EXIT_MS = 5000;
 const EXIT_DURATION_MS = 1050;
 const EXIT_DURATION_SECONDS = EXIT_DURATION_MS / 1000;
 const EXIT_EASE = [0.76, 0, 0.24, 1] as const;
@@ -21,6 +22,12 @@ export default function LandingCover({ onComplete }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const isExitingRef = useRef(false);
   const timersRef = useRef<number[]>([]);
+  const previousScrollStylesRef = useRef({
+    bodyOverflow: '',
+    bodyOverscroll: '',
+    htmlOverflow: '',
+    htmlOverscroll: '',
+  });
 
   const queueTimer = (callback: () => void, delay: number) => {
     const timer = window.setTimeout(callback, delay);
@@ -33,37 +40,51 @@ export default function LandingCover({ onComplete }: Props) {
     timersRef.current = [];
   };
 
+  const restorePageScroll = () => {
+    const previous = previousScrollStylesRef.current;
+    document.body.style.overflow = previous.bodyOverflow || '';
+    document.body.style.overscrollBehavior = previous.bodyOverscroll || '';
+    document.documentElement.style.overflow = previous.htmlOverflow || '';
+    document.documentElement.style.overscrollBehavior = previous.htmlOverscroll || '';
+  };
+
+  const exitLanding = () => {
+    if (isExitingRef.current) return;
+    isExitingRef.current = true;
+    clearTimers();
+    setIsHolding(false);
+    setIsExiting(true);
+
+    queueTimer(() => {
+      restorePageScroll();
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      onComplete();
+    }, EXIT_DURATION_MS);
+  };
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     const previousOverscroll = document.body.style.overscrollBehavior;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    previousScrollStylesRef.current = {
+      bodyOverflow: previousOverflow,
+      bodyOverscroll: previousOverscroll,
+      htmlOverflow: previousHtmlOverflow,
+      htmlOverscroll: previousHtmlOverscroll,
+    };
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.body.style.overflow = 'hidden';
     document.body.style.overscrollBehavior = 'none';
     document.documentElement.style.overflow = 'hidden';
     document.documentElement.style.overscrollBehavior = 'none';
+    queueTimer(exitLanding, FALLBACK_EXIT_MS);
 
     return () => {
       clearTimers();
-      document.body.style.overflow = previousOverflow;
-      document.body.style.overscrollBehavior = previousOverscroll;
-      document.documentElement.style.overflow = previousHtmlOverflow;
-      document.documentElement.style.overscrollBehavior = previousHtmlOverscroll;
+      restorePageScroll();
     };
   }, []);
-
-  const exitLanding = () => {
-    if (isExitingRef.current) return;
-    isExitingRef.current = true;
-    setIsHolding(false);
-    setIsExiting(true);
-
-    queueTimer(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      onComplete();
-    }, EXIT_DURATION_MS);
-  };
 
   const attemptVideoPlayback = useCallback(() => {
     const video = videoRef.current;
@@ -95,14 +116,18 @@ export default function LandingCover({ onComplete }: Props) {
 
   const handleVideoEnded = () => {
     if (isExitingRef.current || isHolding) return;
-    setIsHolding(true);
-    queueTimer(exitLanding, HOLD_DURATION_MS);
+    exitLanding();
+  };
+
+  const handleVideoStalled = () => {
+    if (isExitingRef.current) return;
+    queueTimer(exitLanding, 1000);
   };
 
   return (
     <motion.section
       animate={{ opacity: isExiting ? 0.98 : 1, y: isExiting ? '-100%' : 0 }}
-      className="fixed inset-0 z-[100] grid h-[100dvh] place-items-center overflow-hidden bg-[#faf9f4] px-5 py-6 text-ink"
+      className="fixed inset-0 z-[100] grid h-[100svh] min-h-[100svh] place-items-center overflow-hidden bg-[#faf9f4] px-5 py-6 text-ink"
       onPointerDown={attemptVideoPlayback}
       transition={{ duration: EXIT_DURATION_SECONDS, ease: EXIT_EASE }}
     >
@@ -127,10 +152,12 @@ export default function LandingCover({ onComplete }: Props) {
                   isVideoPlaying ? 'opacity-100' : 'opacity-0'
                 }`}
                 muted
+                onAbort={exitLanding}
                 onCanPlay={attemptVideoPlayback}
                 onEnded={handleVideoEnded}
-                onError={() => setMediaState('placeholder')}
+                onError={exitLanding}
                 onPlaying={revealVideoAfterMotionStarts}
+                onStalled={handleVideoStalled}
                 onTimeUpdate={revealVideoAfterMotionStarts}
                 playsInline
                 preload="auto"
